@@ -1,0 +1,376 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffdeeb;
+    overflow: hidden;
+}
+
+/* Screen States Setup */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s;
+    z-index: 10;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100vh);
+}
+
+/* SCREEN 1: LOCK SCREEN */
+#lock-screen {
+    background-image: url('sparkle.gif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 100vh;
+    margin: 0;
+}
+
+.profile-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: #f0f0f0 url('lockscreen.png') no-repeat center/cover; 
+    box-shadow: 0 10px 25px rgba(231, 50, 119, 0.3);
+    margin-bottom: 25px;
+}
+
+.passcode-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.passcode-hint {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.dots {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.dot {
+    width: 13px;
+    height: 13px;
+    border: 2px solid white;
+    border-radius: 50%;
+    transition: background 0.15s;
+}
+
+.dot.active {
+    background: white;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 24px;
+    row-gap: 18px;
+    max-width: 280px;
+}
+
+.key {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.1s;
+}
+
+.key:active {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.backspace-icon {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* SCREEN 2: CAKE INTERACTIVE */
+#cake-screen {
+    background: #000;
+    overflow: hidden;
+}
+
+.video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+#cake-instruction {
+    font-size: 1.5rem;
+    color: #ff1493;
+    font-weight: bold;
+    margin-bottom: 40px;
+    text-align: center;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.82); 
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    max-width: 85%;
+    transition: opacity 0.4s;
+    z-index: 2;
+}
+
+.cake-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s;
+}
+
+.cake-container:active {
+    transform: scale(0.97);
+}
+
+.custom-cake-img {
+    display: block;
+    width: 720px;
+    height: 520px;
+}
+
+.flame {
+    position: absolute;
+    width: 14px;
+    height: 24px;
+    background: linear-gradient(to bottom, #ffea00, #ff6a00);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 15px #ff6a00;
+    animation: flicker 0.1s ease-in-out infinite alternate;
+    z-index: 3;
+}
+
+.flame-one {
+    top: 44.5%;
+    left: 48.5%;
+    transform: translateX(-50%);
+}
+
+.flame-eight {
+    top: 44.5%;
+    left: 53%;
+    transform: translateX(-50%);
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); }
+    100% { transform: translateX(-50%) scale(1.12) skewX(1deg); }
+}
+
+/* SCREEN 3: THE GRAND FINALE */
+#final-screen {
+    background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+    padding: 30px;
+    text-align: center;
+}
+
+.final-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(214, 51, 132, 0.15);
+    max-width: 500px;
+    border: 2px solid rgba(255, 105, 180, 0.3);
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 6;
+}
+
+#final-screen:not(.hidden) .final-card {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.final-card h1 {
+    font-size: 2.5rem;
+    color: #ff1493;
+    margin-bottom: 20px;
+}
+
+.final-card p {
+    font-size: 1.2rem;
+    color: #4a4a4a;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.photo-rain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.falling-photo {
+    position: absolute;
+    width: 95px;
+    height: 115px;
+    background: white;
+    padding: 6px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    border-bottom: 18px solid white;
+    border-radius: 4px;
+    top: -160px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { top: -160px; transform: translateX(0) rotate(0deg); }
+    100% { top: 105vh; transform: translateX(100px) rotate(360deg); }
+}
+
+/* Shared structural layout for both corner cats */
+#corner-cat-right, #corner-cat-left {
+    position: absolute;
+    bottom: 0;
+    width: 160px;
+    height: auto;
+    z-index: 7;
+    transform: translateY(100%);
+}
+
+/* Right Side Cat configuration */
+#corner-cat-right {
+    right: 15px;
+    animation: alternatingPeek 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Left Side Cat configuration (Alternates perfectly using a 3-second delay) */
+#corner-cat-left {
+    left: 15px;
+    transform: translateY(100%) scaleX(-1); /* Flips horizontally so it looks inward */
+    animation: alternatingPeek 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    animation-delay: 3s; 
+}
+
+/* Keyframe timeline driving the alternating behavior */
+@keyframes alternatingPeek {
+    0% { transform: translateY(100%); }      
+    10% { transform: translateY(5%); }       
+    40% { transform: translateY(5%); }       
+    50% { transform: translateY(100%); }     
+    100% { transform: translateY(100%); }    
+}
+
+/* SPEECH BUBBLE WRAPPERS FOR CAT PEAKS */
+#cat-left-wrapper, #cat-right-wrapper {
+    position: absolute;
+    bottom: 0;
+    width: 160px;
+    height: 240px; 
+    z-index: 7;
+    pointer-events: none;
+}
+
+#cat-left-wrapper {
+    left: 15px;
+    animation: alternatingPeek 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    animation-delay: 3s;
+}
+
+#cat-right-wrapper {
+    right: 15px;
+    animation: alternatingPeek 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+#cat-left-wrapper #corner-cat-left, #cat-right-wrapper #corner-cat-right {
+    position: relative;
+    transform: none;
+    animation: none;
+}
+
+#cat-left-wrapper #corner-cat-left {
+    transform: scaleX(-1);
+}
+
+.cat-bubble {
+    background: #fff;
+    border: 2px solid #ff1493;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #ff1493;
+    white-space: nowrap;
+    position: absolute;
+    top: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: scale(0.6);
+    animation: bubblePop 6s infinite;
+    z-index: 10; /* FORCES BUBBLE IN FRONT OF CAT */
+}
+
+.bubble-left {
+    left: 40px;
+    animation-delay: 3s;
+}
+
+.bubble-right {
+    right: 40px;
+}
+
+@keyframes bubblePop {
+    0% { opacity: 0; transform: scale(0.6); }
+    12% { opacity: 1; transform: scale(1); } 
+    38% { opacity: 1; transform: scale(1); }
+    45% { opacity: 0; transform: scale(0.6); } 
+    100% { opacity: 0; transform: scale(0.6); }
+}

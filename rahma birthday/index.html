@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Girl ❤️</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </head>
+  <body>
+    <audio id="bg-music" loop></audio>
+
+    <div id="lock-screen" class="screen">
+      <div class="profile-circle"></div>
+      <div class="passcode-container">
+        <div class="passcode-hint">Enter Passcode</div>
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="keypad">
+          <div class="key" onclick="pressKey('1')">1</div>
+          <div class="key" onclick="pressKey('2')">2</div>
+          <div class="key" onclick="pressKey('3')">3</div>
+          <div class="key" onclick="pressKey('4')">4</div>
+          <div class="key" onclick="pressKey('5')">5</div>
+          <div class="key" onclick="pressKey('6')">6</div>
+          <div class="key" onclick="pressKey('7')">7</div>
+          <div class="key" onclick="pressKey('8')">8</div>
+          <div class="key" onclick="pressKey('9')">9</div>
+          <div></div>
+          <div class="key" onclick="pressKey('0')">0</div>
+          <div class="key" onclick="clearKeys()">
+            <svg class="backspace-icon" viewBox="0 0 24 24">
+              <path
+                d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"
+              ></path>
+              <line x1="18" y1="9" x2="12" y2="15"></line>
+              <line x1="12" y1="9" x2="18" y2="15"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cake-screen" class="screen hidden">
+      <video class="video-bg" autoplay loop muted playsinline>
+        <source src="birthday-video.mp4" type="video/mp4" />
+      </video>
+
+      <div id="cake-instruction">Make a wish and blow out the candle! 🕯️</div>
+
+      <div class="cake-container" onclick="handleCakeClick()">
+        <div class="flame flame-one" id="flame-1"></div>
+        <div class="flame flame-eight" id="flame-8"></div>
+        <img src="cake.png" alt="Birthday Cake" class="custom-cake-img" />
+      </div>
+    </div>
+
+    <div id="final-screen" class="screen hidden">
+      <div class="photo-rain" id="photo-rain-container"></div>
+
+      <div id="cat-left-wrapper">
+        <img src="cat.png" alt="Birthday Cat" id="corner-cat-left" />
+        <div class="cat-bubble bubble-left">Happy Birthday! 🎉</div>
+      </div>
+
+      <div id="cat-right-wrapper">
+        <img src="cat.png" alt="Birthday Cat" id="corner-cat-right" />
+        <div class="cat-bubble bubble-right">Happy Birthday! 🎂</div>
+      </div>
+
+      <div class="final-card">
+        <h1>Happy Birthday, My Girl! 💖</h1>
+        <p>I love you sooo much and i hope we stay together forever.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
